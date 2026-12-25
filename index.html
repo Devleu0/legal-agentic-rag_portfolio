@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>진흥 법률 에이전트 | 프로젝트 포트폴리오</title>
+  <meta name="description" content="법령·판례 원문을 찾아 답하고, 조문·날짜·금액을 코드로 다시 검사하는 한국어 법률 Agentic RAG. 설계 결정과 평가 결과를 정리한 포트폴리오.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="진흥 법률 에이전트">
+  <meta property="og:description" content="원문으로 답하고, 코드로 다시 검사하는 한국어 법률 Agentic RAG">
+  <meta property="og:image" content="assets/video/answer.jpg">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <a class="skip" href="#main">본문으로 건너뛰기</a>
+  <header class="nav" id="nav">
+    <a class="nav__logo" href="#top"><span aria-hidden="true">§</span> 진흥</a>
+    <nav aria-label="주요 메뉴">
+      <ul class="nav__menu" id="nav-menu">
+        <li><a href="#role">담당 역할</a></li>
+        <li><a href="#pipeline">구조</a></li>
+        <li><a href="#decisions">설계 결정</a></li>
+        <li><a href="#results">평가</a></li>
+        <li><a href="#screens">화면</a></li>
+      </ul>
+    </nav>
+    <button class="nav__toggle" id="nav-toggle" aria-label="메뉴" aria-expanded="false" aria-controls="nav-menu"><span></span><span></span></button>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="container hero__grid">
+        <div>
+          <h1>원문으로 답하고,<br><mark>코드로 다시 검사하는</mark><br>법률 에이전트</h1>
+          <p class="hero__sub">“집주인이 보증금을 안 줘요”라고 물으면 법령과 판례 원문을 찾아 답하고, 할 일과 기한, 서류 초안까지 안내하는 한국어 법률 Agentic RAG입니다.</p>
+          <div class="cta">
+            <a class="btn btn--primary" href="#decisions">설계 결정 보기</a>
+            <a class="btn" id="repo-link" target="_blank" rel="noopener">GitHub 코드</a>
+          </div>
+        </div>
+        <figure class="screen">
+          <video id="hero-video" src="assets/video/answer.mp4" poster="assets/video/answer.jpg" muted loop playsinline preload="metadata" aria-label="보증금 반환 질문에 답하는 실제 화면"></video>
+          <figcaption class="hero__caption"><span>보증금 질문이 답변과 서류 초안으로 이어집니다.</span><button type="button" id="hero-toggle">재생</button></figcaption>
+        </figure>
+      </div>
+      <div class="container"><dl class="facts" id="facts"></dl></div>
+    </section>
+
+    <section class="section" id="role">
+      <div class="container cols cols--even">
+        <div class="prose">
+          <h2>왜 만들었나</h2>
+          <p>법령 검색 사이트는 맞는 조문을 직접 찾아야 하고, 생성형 AI는 근거 없는 조문이나 날짜를 그럴듯하게 씁니다. 일반 RAG도 답이 근거와 달라지면 걸러 내지 못합니다. 진흥은 <strong>답을 쓰기 전에 근거를 확인하고, 쓴 뒤에 한 번 더 검사</strong>하는 구조로 이 문제를 다룹니다.</p>
+        </div>
+        <div>
+          <h2>5인 팀에서 맡은 일</h2>
+          <ul class="ticks" id="role-list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="pipeline">
+      <div class="container">
+        <div class="head">
+          <h2>질문이 답이 되기까지</h2>
+          <p>LangGraph로 이은 흐름입니다. 형광펜으로 표시한 두 단계가 일반 RAG와 다른 곳입니다.</p>
+        </div>
+        <ol class="pipeline" id="pipeline-list"></ol>
+        <div class="formula">
+          <p class="formula__eq"><span class="nowrap">T = 0.4 × 질문에 맞는 조문</span> <span class="nowrap">+ 0.2 × 관련성</span> <span class="nowrap">+ 0.2 × 뚜렷함</span> <span class="nowrap">+ 0.2 × 출처 종류</span></p>
+          <p>신뢰도 T가 0.45보다 낮으면 답을 막지 않고 “근거가 부족하다”는 경고와 다음에 할 일을 붙입니다. 이 점수는 근거를 찾았는지는 가르지만(AUC 0.80) 답이 맞는지는 거의 가르지 못해서(AUC 0.51), 화면에는 점수 대신 확인한 근거를 보여 줍니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="decisions">
+      <div class="container">
+        <div class="head">
+          <h2>문제를 만나 내린 결정</h2>
+          <p>직접 구현한 것 가운데 다섯 가지입니다. 결정마다 이유와 버린 대안을 저장소의 결정 기록에 남겼습니다.</p>
+        </div>
+        <div id="decision-list"></div>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="results">
+      <div class="container">
+        <div class="head">
+          <h2>같은 모델을 그냥 쓸 때보다<br>맞는 주장의 비율이 높았습니다</h2>
+          <p>답변에서 법적 주장을 하나씩 떼어 법령·판례 원문과 대조했습니다. 비교 대상은 검색 없이 쓴 같은 모델입니다.</p>
+        </div>
+        <figure class="chart">
+          <figcaption>원문과 맞는 주장의 비율 <span class="nowrap">질문 80개, 2026-11-25</span></figcaption>
+          <div id="chart"></div>
+          <p class="chart__note">오른쪽 차이는 두 쪽이 모두 답한 질문만 짝지어 구한 평균이라, 막대의 뺄셈과 조금 다릅니다.</p>
+        </figure>
+        <div class="cols cols--even">
+          <div class="prose">
+            <h3>우연인지 확인한 방법</h3>
+            <p>한 답변 속 주장들은 서로 독립이 아니라서 질문을 단위로 짝지어 순열 검정을 하고, 여러 번 비교한 만큼 보정했습니다. 세 모델 모두 <span class="nowrap">보정 p &lt; 0.001</span>이었습니다.</p>
+            <p>그다음 가설과 분석 방법을 먼저 적어 두고 남은 20문항에서 다시 쟀습니다. 세 모델을 합쳐 <strong>+25.4%p</strong> (95% 신뢰구간 16.9~33.2)로 같은 결과가 나왔습니다.</p>
+          </div>
+          <div class="prose">
+            <h3>아직 말할 수 없는 것</h3>
+            <ul class="limits" id="limits"></ul>
+          </div>
+        </div>
+        <p class="sources" id="result-sources"></p>
+      </div>
+    </section>
+
+    <section class="section" id="screens">
+      <div class="container">
+        <div class="head">
+          <h2>답변 뒤에 바로 쓰는 기능</h2>
+        </div>
+        <div class="viewer">
+          <div class="viewer__tabs" id="screen-tabs" role="tablist" aria-label="기능 화면"></div>
+          <figure class="screen" id="screen-panel" role="tabpanel">
+            <video id="screen-video" controls muted playsinline preload="none"></video>
+            <figcaption id="screen-caption" aria-live="polite"></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="stack">
+      <div class="container cols cols--even">
+        <div>
+          <h2>기술 스택</h2>
+          <dl class="spec" id="stack-list"></dl>
+        </div>
+        <div>
+          <h2>팀이 일한 방식</h2>
+          <ul class="ticks" id="practice-list"></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>진흥은 조사 보조 도구이며 법률 자문을 대신하지 않습니다. 최신 법령은 국가법령정보센터에서 확인하세요.</p>
+      <p>법령·판례 원문: legalize-kr 공개 저장소(2026-10-13 기준). 글꼴: IBM Plex Sans KR(OFL 1.1).</p>
+    </div>
+  </footer>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
