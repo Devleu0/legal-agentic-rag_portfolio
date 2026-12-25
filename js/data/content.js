@@ -1,7 +1,7 @@
 // 페이지의 문구와 수치. 내용만 바꿀 때는 이 파일만 수정한다.
 // 수치를 바꿀 때는 source(원본 저장소 문서)와 같은 값인지 확인한다.
 
-export const REPO = 'https://github.com/Devleu0/legal-agentic-rag';
+export const REPO = 'https://github.com/Devleu0/legal-agentic-rag-public';
 const doc = (path) => `${REPO}/blob/main/${path}`;
 const DECISIONS = doc('docs/decisions.md');
 

@@ -1,6 +1,6 @@
 # 진흥 법률 에이전트 포트폴리오 페이지
 
-한국어 법률 Agentic RAG 프로젝트 [legal-agentic-rag](https://github.com/Devleu0/legal-agentic-rag)를 소개하는 정적 페이지입니다. 빌드 도구 없이 HTML, CSS, ES Modules만 씁니다.
+한국어 법률 Agentic RAG 프로젝트 [legal-agentic-rag-public](https://github.com/Devleu0/legal-agentic-rag-public)를 소개하는 정적 페이지입니다. 빌드 도구 없이 HTML, CSS, ES Modules만 씁니다.
 
 ## 실행
 
