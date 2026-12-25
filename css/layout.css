@@ -1,0 +1,39 @@
+/* 골격: 컨테이너 · 섹션 · 내비 · 히어로 */
+.container { width: min(100% - 40px, 1140px); margin-inline: auto; }
+.section { padding: clamp(60px, 8vw, 104px) 0; }
+.section--tint { background: var(--tint); }
+.head { max-width: 700px; margin-bottom: 40px; }
+.head p { color: var(--muted); margin-top: 12px; }
+.cols { display: grid; grid-template-columns: 1fr 1.7fr; gap: 32px clamp(32px, 6vw, 80px); }
+.cols--even { grid-template-columns: 1fr 1fr; }
+.prose p + p, .prose h2 + *, .prose h3 + * { margin-top: 12px; }
+
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 16px; top: 12px; z-index: 30; padding: 8px 16px; background: var(--ink); color: #fff; }
+
+.nav { position: sticky; top: 0; z-index: 20; display: flex; justify-content: space-between; align-items: center; height: 60px; padding: 0 max(20px, calc((100% - 1140px) / 2)); background: var(--paper); border-bottom: 1px solid var(--line); }
+.nav a { text-decoration: none; }
+.nav__logo { font-weight: 700; font-size: 1.15rem; }
+.nav__logo span { color: var(--blue); }
+.nav__menu { display: flex; gap: 28px; font-size: .97rem; }
+.nav__menu a { color: var(--muted); }
+.nav__menu a:hover { color: var(--blue); }
+.nav__toggle { display: none; width: 44px; height: 44px; margin-right: -10px; padding: 10px; background: none; border: 0; cursor: pointer; }
+.nav__toggle span { display: block; height: 2px; margin: 7px 0; background: var(--ink); }
+
+.hero { padding: clamp(40px, 6vw, 76px) 0 0; }
+.hero__grid { display: grid; grid-template-columns: 1fr 1.12fr; gap: clamp(32px, 4vw, 56px); align-items: center; }
+.hero__sub { margin: 20px 0 28px; color: var(--muted); }
+
+.hero__caption { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.hero__caption button { flex: none; min-height: 36px; padding: 4px 14px; background: none; border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+
+.footer { padding: 32px 0; color: var(--muted); font-size: .92rem; border-top: 1px solid var(--line); }
+
+@media (max-width: 860px) {
+  .hero__grid, .cols, .cols--even { grid-template-columns: minmax(0, 1fr); }
+  .nav__toggle { display: block; }
+  .nav__menu { display: none; position: absolute; top: 60px; inset-inline: 0; flex-direction: column; gap: 0; background: var(--paper); border-bottom: 1px solid var(--line); }
+  .nav--open .nav__menu { display: flex; }
+  .nav__menu a { display: block; padding: 12px 20px; }
+}
